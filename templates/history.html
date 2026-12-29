@@ -1,0 +1,79 @@
+{% extends "base_app.html" %}
+{% block title %}Explanation History — AI Code Explainer{% endblock %}
+{% block page_heading %}My Explanation History{% endblock %}
+{% block page_subheading %}Search, filter, reopen, or delete your saved code explanations.{% endblock %}
+
+{% block topbar_controls %}
+<a href="{{ url_for('explain') }}" class="btn btn-primary btn-sm">New Explanation</a>
+{% endblock %}
+
+{% block content %}
+<section class="panel mb-4">
+  <form method="GET" action="{{ url_for('history') }}" class="panel-toolbar" style="justify-content:flex-start;">
+    <input type="search" name="q" value="{{ query_text }}" class="input-control" placeholder="Search code or summary..." style="min-width:220px;flex:1;" aria-label="Search history">
+    <select name="language" class="select-control" aria-label="Filter by language">
+      <option value="">All Languages</option>
+      {% for lang in supported_languages %}
+        <option value="{{ lang }}" {% if lang_filter == lang %}selected{% endif %}>{{ lang }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-secondary btn-sm">Filter</button>
+    {% if query_text or lang_filter %}
+      <a href="{{ url_for('history') }}" class="btn btn-ghost btn-sm">Clear</a>
+    {% endif %}
+  </form>
+</section>
+
+<section class="panel">
+  {% if items %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Language</th>
+            <th>Mode</th>
+            <th>Summary</th>
+            <th>Saved</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td><span class="badge badge-primary">{{ item.programming_language }}</span></td>
+              <td>
+                <span class="badge {% if item.mode == 'beginner' %}badge-cyan{% else %}badge-blue{% endif %}">
+                  {{ item.mode | capitalize }}
+                </span>
+              </td>
+              <td style="max-width:340px;">
+                <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.program_summary or 'Saved explanation' }}</div>
+              </td>
+              <td class="text-sm text-muted tabular-nums">{{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td>
+                <div class="toolbar-group">
+                  <a href="{{ url_for('history_detail', history_id=item.id) }}" class="btn btn-secondary btn-sm">View</a>
+                  <a href="{{ url_for('explain', history_id=item.id) }}" class="btn btn-ghost btn-sm">Reopen</a>
+                  <button type="button" class="btn btn-danger btn-sm" data-delete-url="{{ url_for('delete_history', history_id=item.id) }}">Delete</button>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h3>No matching history records</h3>
+      <p class="mt-2 text-sm">
+        {% if query_text or lang_filter %}
+          Try clearing your search filters to see all saved explanations.
+        {% else %}
+          Run an explanation in the workspace while logged in and it will be saved here automatically.
+        {% endif %}
+      </p>
+      <a href="{{ url_for('explain') }}" class="btn btn-primary btn-sm mt-4">Open Code Explainer</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

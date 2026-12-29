@@ -1,0 +1,41 @@
+{% extends "base_public.html" %}
+{% block title %}Contact — AI Code Explainer{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:680px;">
+    <div class="section-head">
+      <h1>Contact Us</h1>
+      <p>Have feedback, bug reports, or questions about the AI Code Explainer project? Send a message below.</p>
+    </div>
+
+    <div class="card">
+      <form method="POST" action="{{ url_for('contact') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+          <label class="form-label" for="contact-name">Your Name</label>
+          <input class="input-control" id="contact-name" name="name" type="text" value="{{ form_data.get('name', '') }}" placeholder="Your full name" required maxlength="100">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="contact-email">Email Address</label>
+          <input class="input-control" id="contact-email" name="email" type="email" value="{{ form_data.get('email', '') }}" placeholder="you@example.com" required maxlength="120">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="contact-subject">Subject</label>
+          <input class="input-control" id="contact-subject" name="subject" type="text" value="{{ form_data.get('subject', '') }}" placeholder="Feature suggestion, bug report, or question" required maxlength="150">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="contact-message">Message</label>
+          <textarea class="textarea-control" id="contact-message" name="message" rows="5" placeholder="Describe your question or feedback..." required minlength="10" maxlength="4000">{{ form_data.get('message', '') }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-full">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

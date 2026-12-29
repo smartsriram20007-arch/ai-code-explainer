@@ -1,0 +1,113 @@
+{% extends "base_public.html" %}
+{% block title %}AI Code Explainer — Understand Code. Learn Smarter.{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1>Understand Code. Learn Smarter.</h1>
+    <p class="lead">
+      Paste or upload any program in Python, C, C++, Java, JavaScript, or HTML.
+      Get clear line-by-line explanations, confirmed error detection, suggested fixes, and predicted output — designed for beginners and CS students.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('explain') }}" class="btn btn-primary btn-lg">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+        Start Explaining
+      </a>
+      <a href="{{ url_for('register') }}" class="btn btn-secondary btn-lg">Create Free Account</a>
+    </div>
+
+    <div class="lang-strip" aria-label="Supported programming languages">
+      {% for lang in supported_languages %}
+        <span class="lang-pill">{{ lang }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Everything you need to learn code faster</h2>
+      <p>Built around clarity, accuracy, and safe learning — never silently modifying your code or executing untrusted snippets.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card card-hover">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3>Line-by-Line Explanations</h3>
+        <p>Every single line is explained with its original line number preserved, highlighting keywords, loops, variables, and functions.</p>
+      </article>
+
+      <article class="card card-hover">
+        <div class="card-icon cyan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3>Smart Error Detection</h3>
+        <p>Separates confirmed syntax errors from possible logical, runtime, or security issues, with clear suggestions on why each fix works.</p>
+      </article>
+
+      <article class="card card-hover">
+        <div class="card-icon blue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="7 10 10 13 7 16"/><line x1="13" y1="16" x2="17" y2="16"/></svg>
+        </div>
+        <h3>Predicted Expected Output</h3>
+        <p>Shows expected program output in a clean terminal panel, always clearly labeled as predicted (never executed) along with assumptions.</p>
+      </article>
+
+      <article class="card card-hover">
+        <div class="card-icon green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>Beginner &amp; Advanced Modes</h3>
+        <p>Switch effortlessly between plain-English explanations with real-world analogies and concise technical breakdowns.</p>
+      </article>
+
+      <article class="card card-hover">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <h3>Safe Fix Code Workflow</h3>
+        <p>Review suggested corrections side-by-side with exact modification reasons. Your original code is only replaced if you click Apply.</p>
+      </article>
+
+      <article class="card card-hover">
+        <div class="card-icon cyan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        </div>
+        <h3>Saved Learning History</h3>
+        <p>Sign in to save every analysis, track your progress across languages on your dashboard, search past snippets, and export TXT reports.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>How It Works</h2>
+      <p>Three simple steps from confusing snippet to confident understanding.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="step-num">STEP 01</span>
+        <h3>Paste or Upload Code</h3>
+        <p>Pick your programming language, type or paste into the syntax-highlighted editor, upload a file, or load a sample snippet.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">STEP 02</span>
+        <h3>Choose Learning Mode</h3>
+        <p>Toggle Beginner Mode for simple English and everyday analogies, or switch it off for technical depth and optimization notes.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">STEP 03</span>
+        <h3>Review, Fix &amp; Save</h3>
+        <p>Explore tabbed results for summary, line-by-line steps, errors, optimizations, predicted output, and optional corrected code.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

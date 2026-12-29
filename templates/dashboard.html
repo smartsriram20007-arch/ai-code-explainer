@@ -1,0 +1,97 @@
+{% extends "base_app.html" %}
+{% block title %}Dashboard — AI Code Explainer{% endblock %}
+{% block page_heading %}Welcome back, {{ current_user.username }}{% endblock %}
+{% block page_subheading %}Track your code explanations, language practice, and recent saved analyses.{% endblock %}
+
+{% block topbar_controls %}
+<a href="{{ url_for('explain') }}" class="btn btn-primary btn-sm">New Explanation</a>
+{% endblock %}
+
+{% block content %}
+<div class="grid-4 mb-4">
+  <div class="card">
+    <div class="text-sm text-muted">Total Explanations</div>
+    <div class="stat-value tabular-nums">{{ total_explanations }}</div>
+  </div>
+  <div class="card">
+    <div class="text-sm text-muted">Top Language</div>
+    <div class="stat-value" style="font-size:22px;">{{ top_language }}</div>
+  </div>
+  <div class="card">
+    <div class="text-sm text-muted">Supported Languages</div>
+    <div class="stat-value tabular-nums">{{ supported_languages | length }}</div>
+  </div>
+  <div class="card">
+    <div class="text-sm text-muted">Analysis Engine</div>
+    <div class="mt-2">
+      {% if ai_configured %}
+        <span class="badge badge-success">AI Live ({{ ai_model }})</span>
+      {% else %}
+        <span class="badge badge-warning">Local Static Mode</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="workspace-grid">
+  <section class="panel">
+    <div class="panel-toolbar">
+      <h2 style="font-size:15.5px;font-family:var(--font-body);font-weight:600;">Recent Explanations</h2>
+      <a href="{{ url_for('history') }}" class="btn btn-ghost btn-sm">View All History</a>
+    </div>
+    <div style="padding:12px;">
+      {% if recent_items %}
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Language</th>
+                <th>Summary</th>
+                <th>Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in recent_items %}
+                <tr>
+                  <td><span class="badge badge-primary">{{ item.programming_language }}</span></td>
+                  <td style="max-width:260px;">
+                    <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.program_summary or 'Code explanation' }}</div>
+                  </td>
+                  <td class="text-sm text-muted tabular-nums">{{ item.created_at.strftime('%b %d, %H:%M') }}</td>
+                  <td><a href="{{ url_for('history_detail', history_id=item.id) }}" class="btn btn-secondary btn-sm">View</a></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <h3>No explanations saved yet</h3>
+          <p class="mt-2 text-sm">Analyze your first code snippet to see it appear here automatically.</p>
+          <a href="{{ url_for('explain') }}" class="btn btn-primary btn-sm mt-4">Start Explaining</a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-toolbar">
+      <h2 style="font-size:15.5px;font-family:var(--font-body);font-weight:600;">Supported Languages Breakdown</h2>
+    </div>
+    <div style="padding:16px;display:flex;flex-direction:column;gap:14px;">
+      {% for stat in language_stats %}
+        <div>
+          <div class="flex-between text-sm">
+            <strong>{{ stat.name }}</strong>
+            <span class="text-muted tabular-nums">{{ stat.count }} saved ({{ stat.percent }}%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: {{ stat.percent }}%;"></div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

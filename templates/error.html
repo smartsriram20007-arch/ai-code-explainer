@@ -1,0 +1,16 @@
+{% extends "base_public.html" %}
+{% block title %}{{ code }} — {{ title }} | AI Code Explainer{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card" style="text-align:center;">
+    <span class="badge badge-error" style="margin-bottom:12px;">Error {{ code }}</span>
+    <h1>{{ title }}</h1>
+    <p class="subtitle mt-2">{{ message }}</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('index') }}" class="btn btn-primary btn-sm">Back to Home</a>
+      <a href="{{ url_for('explain') }}" class="btn btn-secondary btn-sm">Open Explainer</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

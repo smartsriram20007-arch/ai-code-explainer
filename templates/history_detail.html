@@ -1,0 +1,71 @@
+{% extends "base_app.html" %}
+{% block title %}Saved Explanation #{{ record.id }} — AI Code Explainer{% endblock %}
+{% block page_heading %}Saved {{ record.programming_language }} Explanation{% endblock %}
+{% block page_subheading %}Saved on {{ record.created_at.strftime('%Y-%m-%d %H:%M UTC') }} · {{ record.mode | capitalize }} Mode{% endblock %}
+
+{% block topbar_controls %}
+<a href="{{ url_for('explain', history_id=record.id) }}" class="btn btn-primary btn-sm">Reopen in Editor</a>
+<button type="button" class="btn btn-danger btn-sm" data-delete-url="{{ url_for('delete_history', history_id=record.id) }}">Delete</button>
+{% endblock %}
+
+{% block content %}
+<div class="workspace-grid">
+  <section class="panel">
+    <div class="panel-toolbar">
+      <div class="toolbar-group">
+        <span class="badge badge-primary">{{ record.programming_language }}</span>
+        <span class="badge badge-cyan">{{ record.mode | capitalize }} Mode</span>
+      </div>
+      <a href="{{ url_for('history') }}" class="btn btn-ghost btn-sm">← Back to History</a>
+    </div>
+    <div style="padding:14px;">
+      <h3 style="font-size:14px;font-family:var(--font-body);margin-bottom:8px;">Submitted Code</h3>
+      <pre class="code-pre" style="margin-top:0;">{{ record.submitted_code }}</pre>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-toolbar">
+      <h2 style="font-size:15px;font-family:var(--font-body);font-weight:600;">Analysis Summary</h2>
+    </div>
+    <div style="padding:16px;">
+      <div class="result-card">
+        <h3>Program Summary</h3>
+        <p class="text-sm mt-2" style="color:var(--text-secondary);">{{ result.get('program_summary', record.program_summary) }}</p>
+      </div>
+
+      {% if result.get('beginner_explanation') %}
+      <div class="result-card">
+        <h3>Walkthrough</h3>
+        <p class="text-sm mt-2" style="color:var(--text-secondary);">{{ result.get('beginner_explanation') }}</p>
+      </div>
+      {% endif %}
+
+      <div class="result-card">
+        <h3>Expected Output <span class="badge badge-warning" style="margin-left:6px;">Predicted · Not Executed</span></h3>
+        {% set exp_out = result.get('expected_output', {}) %}
+        {% if exp_out.get('available') %}
+          <div class="terminal-box">{{ exp_out.get('content', '') }}</div>
+        {% else %}
+          <p class="text-sm text-muted mt-2">{{ exp_out.get('assumptions', record.expected_output or 'Output unavailable.') }}</p>
+        {% endif %}
+      </div>
+
+      <div class="result-card">
+        <h3>Errors &amp; Issues ({{ result.get('errors', []) | length }})</h3>
+        {% if result.get('errors') %}
+          {% for err in result.get('errors', []) %}
+            <div class="mt-2 text-sm" style="padding:8px 10px;border-radius:6px;background:var(--bg-card);border:1px solid var(--border-subtle);">
+              <span class="badge {% if err.get('certainty') == 'confirmed' %}badge-error{% else %}badge-warning{% endif %}">{{ err.get('certainty', 'possible') | capitalize }}</span>
+              <strong> Line {{ err.get('line', '?') }}:</strong> {{ err.get('description', '') }}
+              {% if err.get('suggestion') %}<div class="text-muted mt-2">Fix: {{ err.get('suggestion') }}</div>{% endif %}
+            </div>
+          {% endfor %}
+        {% else %}
+          <p class="text-sm text-muted mt-2">No errors were detected during analysis.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

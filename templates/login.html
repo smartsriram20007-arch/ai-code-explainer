@@ -1,0 +1,32 @@
+{% extends "base_public.html" %}
+{% block title %}Log In — AI Code Explainer{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="subtitle">Log in to access your dashboard and saved explanation history.</p>
+
+    <form method="POST" action="{{ url_for('login', next=request.args.get('next', '')) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email or Username</label>
+        <input class="input-control" id="login-email" name="email" type="text" value="{{ email or '' }}" placeholder="student@example.com" required autocomplete="username">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input class="input-control" id="login-password" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" class="btn btn-primary w-full btn-lg mt-2">Log In</button>
+    </form>
+
+    <p class="text-sm text-muted mt-4" style="text-align:center;">
+      New to AI Code Explainer?
+      <a href="{{ url_for('register') }}" style="color:var(--primary-text);font-weight:600;">Create an account</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
